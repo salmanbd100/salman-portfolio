@@ -1,3 +1,5 @@
+import { SHOW_PROJECTS } from "@/lib/site";
+
 // ─── Type Definitions ───
 
 export interface StatCard {
@@ -16,6 +18,16 @@ export interface ExperienceBullet {
   highlight?: string;
 }
 
+export interface ExperienceRole {
+  title: string;
+  period: string;
+}
+
+export interface ExperienceSection {
+  heading: string;
+  bullets: string[];
+}
+
 export interface Experience {
   company: string;
   period: string;
@@ -23,8 +35,14 @@ export interface Experience {
   clientLabel: string;
   clientFlag: string;
   role: string;
+  /** Earlier titles at the same company, most recent first. `role` and
+   *  `rolePeriod` describe the current one. */
+  rolePeriod?: string;
+  previousRoles?: ExperienceRole[];
   summary: string;
   bullets: string[];
+  /** Grouped bullets; rendered after `bullets` when present. */
+  sections?: ExperienceSection[];
   tags: string[];
 }
 
@@ -62,11 +80,14 @@ export interface ContactLink {
 export const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
+  ...(SHOW_PROJECTS ? [{ label: "Projects", href: "/projects" } as const] : []),
   { label: "Skills", href: "/#skills" },
   { label: "Blog", href: "/blog" },
   { label: "Handbook", href: "/handbook" },
 ] as const;
 
+// A fifth, AI-project metric goes first in this list once a Phase 2 project
+// has a measured result to show. Do not add one before then.
 export const statCards: StatCard[] = [
   {
     value: "70+",
@@ -96,6 +117,11 @@ export const statCards: StatCard[] = [
 
 export const breadthItems: BreadthItem[] = [
   {
+    label: "AI & Agents",
+    description:
+      "Agentic development \u00B7 LLM integration \u00B7 Tool/function calling \u00B7 Prompt engineering",
+  },
+  {
     label: "Frontend Depth",
     description:
       "React \u00B7 Svelte 5 \u00B7 TypeScript \u00B7 Next.js",
@@ -108,11 +134,6 @@ export const breadthItems: BreadthItem[] = [
     label: "Data & Infrastructure",
     description: "PostgreSQL \u00B7 Prisma \u00B7 Docker \u00B7 CI/CD \u00B7 AWS",
   },
-  {
-    label: "AI-Powered Apps",
-    description:
-      "LLM integration \u00B7 AI-assisted workflows \u00B7 Prompt engineering",
-  },
 ];
 
 export const experiences: Experience[] = [
@@ -123,30 +144,57 @@ export const experiences: Experience[] = [
     clientFlag: "\u{1F1F3}\u{1F1F4}",
     clientLabel: "Norwegian clients",
     role: "Senior Software Engineer",
+    rolePeriod: "Jan 2024 \u2013 Present",
+    previousRoles: [
+      { title: "Software Engineer", period: "Nov 2022 \u2013 Dec 2023" },
+    ],
     summary:
-      "Currently own the biomethane product end to end on a Svelte 5 / SvelteKit energy-market analytics platform \u2014 dashboards, charts, and the data layer behind them. Before that, architected a government form-builder platform used across Norwegian municipalities.",
-    bullets: [
-      "<strong>Delivered 70+ features</strong> to a Svelte 5 / SvelteKit energy-market analytics platform \u2014 <strong>owning the biomethane product\u2019s dashboards end to end</strong>, and contributing across PPA and EAC",
-      "<strong>Built 30+ ECharts data visualisations</strong> backed by TanStack Query and a Sanity-driven content layer \u2014 covering European biomethane, power PPA, and renewable-certificate pricing",
-      "<strong>Drove a migration</strong> from hand-written chart components to reusable JSON configurations, alongside permission-gated feature rollouts and shared UI component upgrades",
-      "<strong>Architected</strong> a dynamic form-builder platform for Norwegian public sector clients \u2014 reduced form rendering latency by <strong>40%</strong>",
-      "<strong>Introduced</strong> scalable Redux architecture and React best practices, cutting new-developer ramp-up time by <strong>50%</strong>",
-      "<strong>Developed RESTful APIs</strong> with Node.js and integrated backend services for seamless data flow",
-      "Acted as <strong>technical advisor</strong> across multiple teams, guiding architecture decisions and enforcing code quality",
+      "Own the biomethane product end to end on a Svelte 5 / SvelteKit energy-market analytics platform, from requirements to dashboards, charts and the data layer behind them, delivered through an agentic AI development workflow. Before that, architected a government form-builder platform used across Norwegian municipalities.",
+    bullets: [],
+    sections: [
+      {
+        heading: "Agentic AI in delivery",
+        bullets: [
+          // "Introduced AI agent workflows to the team" bullet deliberately
+          // absent: not confirmed. Add it only once it is.
+          "Run an <strong>agentic development workflow</strong> day to day, taking Jira tickets to production with <strong>Claude Code and MCP integration</strong>: AI agents handle planning, code generation, test writing and first-pass review while I own architecture, final review and production quality",
+        ],
+      },
+      {
+        heading: "Energy-market analytics platform",
+        bullets: [
+          "<strong>Delivered 70+ features</strong>, owning the biomethane product\u2019s dashboards end to end and contributing across PPA and EAC",
+          "<strong>Built 30+ ECharts data visualisations</strong> backed by TanStack Query and a Sanity-driven content layer, covering European biomethane, power PPA and renewable-certificate pricing",
+          "<strong>Drove a migration</strong> from hand-written chart components to reusable JSON configurations, alongside permission-gated feature rollouts and shared UI component upgrades",
+        ],
+      },
+      {
+        heading: "Norwegian public sector",
+        bullets: [
+          "<strong>Architected</strong> a dynamic form-builder platform for Norwegian public sector clients, reducing form rendering latency by <strong>40%</strong>",
+          "<strong>Introduced</strong> scalable Redux architecture and React best practices, cutting new-developer ramp-up time by <strong>50%</strong>",
+          "<strong>Developed RESTful APIs</strong> with Node.js and integrated backend services",
+        ],
+      },
+      {
+        heading: "Leadership",
+        bullets: [
+          "<strong>Technical advisor</strong> across multiple teams, guiding architecture decisions and code quality",
+        ],
+      },
     ],
     tags: [
-      "Svelte 5",
-      "SvelteKit",
+      "AI Agents",
+      "LLM-assisted development",
       "TypeScript",
+      "Svelte 5 / SvelteKit",
+      "React",
+      "Redux",
       "ECharts",
       "TanStack Query",
       "Sanity",
-      "React",
-      "Redux",
-      "Next.js",
       "Node.js",
-      "REST API",
-      "AWS",
+      "REST APIs",
     ],
   },
   {
@@ -170,7 +218,7 @@ export const experiences: Experience[] = [
     period: "Dec 2017 \u2013 Aug 2020",
     location: "Remote",
     clientFlag: "\u{1F1FA}\u{1F1F8}",
-    clientLabel: "US startup \u00B7 Remote",
+    clientLabel: "US AI startup \u00B7 Remote",
     role: "Frontend Engineer",
     summary:
       "Built a pixel-perfect, WCAG-compliant React application for a US AI startup \u2014 fully remote from Dhaka, three years before remote became mainstream.",
@@ -189,17 +237,50 @@ export const experiences: Experience[] = [
     clientLabel: "International clients",
     role: "Frontend Web Developer",
     summary:
-      "Frontend developer focused on responsive web templates and marketing sites for international clients.",
-    bullets: [
-      "<strong>Delivered 15+ responsive HTML5 templates</strong> across education, SaaS, and hospitality verticals \u2014 <strong>100% approval rate</strong> on ThemeForest",
-      "<strong>Transformed</strong> PSD designs into responsive interfaces using HTML5, CSS3, Bootstrap, and jQuery",
-      "<strong>Applied W3C standards</strong> and semantic HTML to ensure cross-browser compatibility and SEO readiness",
-    ],
-    tags: ["HTML5", "CSS3", "Bootstrap", "jQuery", "SCSS", "JavaScript"],
+      "Shipped 15+ responsive HTML5 templates with a 100% ThemeForest approval rate.",
+    bullets: [],
+    tags: [],
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
+  // RAG, MCP, evals and Python get added here after the Phase 2 projects ship,
+  // so each one has a project behind it.
+  {
+    id: "ai",
+    label: "AI & Agents",
+    icon: "\u{1F916}",
+    groups: [
+      {
+        title: "Core",
+        tags: [
+          { name: "Agentic development workflow (Claude Code)", tier: "core" },
+          { name: "LLM integration", tier: "core" },
+          { name: "Tool / function calling", tier: "core" },
+          { name: "Prompt engineering", tier: "core" },
+          { name: "AI-assisted workflows", tier: "core" },
+        ],
+      },
+      {
+        title: "Design & prototyping",
+        tags: [
+          { name: "Figma", tier: "strong" },
+          { name: "v0.dev", tier: "strong" },
+          { name: "Zeplin", tier: "know" },
+          { name: "Storybook", tier: "know" },
+        ],
+      },
+      {
+        title: "Project & process",
+        tags: [
+          { name: "Jira", tier: "strong" },
+          { name: "Agile / Scrum", tier: "strong" },
+          { name: "Technical documentation", tier: "strong" },
+        ],
+      },
+    ],
+    note: "Agents handle the first pass \u2014 planning, code, tests, review \u2014 and I own the architecture and what reaches production.",
+  },
   {
     id: "frontend",
     label: "Frontend",
@@ -314,39 +395,6 @@ export const skillCategories: SkillCategory[] = [
     note: "I set up the pipelines my own work ships through \u2014 Docker images, CI/CD, and deployments \u2014 rather than waiting on a platform team.",
   },
   {
-    id: "ai",
-    label: "AI & Tools",
-    icon: "\u{1F916}",
-    groups: [
-      {
-        title: "AI-powered development",
-        tags: [
-          { name: "Claude / GPT API integration", tier: "core" },
-          { name: "AI-assisted coding (Cursor, Claude Code)", tier: "strong" },
-          { name: "Prompt engineering", tier: "strong" },
-        ],
-      },
-      {
-        title: "Design & prototyping",
-        tags: [
-          { name: "Figma", tier: "strong" },
-          { name: "v0.dev", tier: "strong" },
-          { name: "Zeplin", tier: "know" },
-          { name: "Storybook", tier: "know" },
-        ],
-      },
-      {
-        title: "Project & process",
-        tags: [
-          { name: "Jira", tier: "strong" },
-          { name: "Agile / Scrum", tier: "strong" },
-          { name: "Technical documentation", tier: "strong" },
-        ],
-      },
-    ],
-    note: "Actively building with AI tools \u2014 faster prototyping, smarter debugging, and LLM-powered features in production apps.",
-  },
-  {
     id: "soft",
     label: "Leadership",
     icon: "\u{1F91D}",
@@ -404,9 +452,8 @@ export const contactLinks: ContactLink[] = [
 ];
 
 export const bestFitItems: string[] = [
-  "Products with real users and real constraints — public sector, enterprise, regulated",
-  "Codebases that have outgrown their architecture and need untangling",
-  "Teams that want one person across the stack, not a handoff at the API boundary",
-  "Work where performance and accessibility are requirements, not nice-to-haves",
-  "Senior or Lead, full-stack TypeScript, remote-first — sponsorship welcome if the role is on-site",
+  "AI Engineer \u00B7 Forward Deployed Engineer \u00B7 Applied AI roles",
+  "Client-facing work taking AI from idea to production",
+  "Products with real users, full-stack TypeScript",
+  "Remote-first teams",
 ];

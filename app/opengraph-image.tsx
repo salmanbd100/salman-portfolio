@@ -3,7 +3,8 @@ import { ImageResponse } from "next/og";
 // No `runtime = "edge"`: the edge runtime disables static generation, so the
 // card was being rendered on demand for every crawl. On Node it prerenders
 // once at build.
-export const alt = "Salman Rahman — Senior Software Engineer";
+export const alt =
+  "Salman Rahman — Senior Software Engineer | AI Agents & Forward Deployed Engineering";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,7 +51,8 @@ export default function OGImage() {
             marginBottom: 20,
           }}
         >
-          React &middot; TypeScript &middot; Next.js &middot; Node.js
+          AI Agents &middot; Forward Deployed Engineering &middot; Full-Stack
+          TypeScript
         </div>
         <div
           style={{
