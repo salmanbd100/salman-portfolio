@@ -58,64 +58,61 @@ export function About() {
             />
           </div>
           <div className="absolute -bottom-3 -right-3 bg-ink text-bg text-[0.7rem] font-medium px-3.5 py-2 rounded-md tracking-[0.04em] whitespace-nowrap">
-            📍 Dhaka · Remote-ready
+            📍 Dhaka · Remote-first since 2017
           </div>
         </div>
 
         {/* Right — body */}
         <div>
           <h3 className="font-serif text-[1.75rem] font-semibold tracking-[-0.01em] leading-[1.25] mb-4">
-            I help international teams ship great products — fast and
-            sustainably.
+            I sit between the client and the code.
           </h3>
 
           <p className="text-[0.93rem] text-ink2 leading-[1.8] mb-4">
-            Over <strong className="text-ink font-medium">9+ years</strong>,
-            I&apos;ve collaborated with teams in{" "}
+            I work directly with{" "}
             <strong className="text-ink font-medium">
-              Norway, Switzerland, and the US
+              product owners and stakeholders
             </strong>{" "}
-            — owning architecture from the database up to the interface,
-            working across time zones, and mentoring junior engineers along the
-            way. Public sector form platforms, a Swiss insurance portal, and
-            most recently the dashboards behind a{" "}
+            to understand the problem, then design the system, ship it, and
+            support it in production. I&apos;ve worked that{" "}
+            <strong className="text-ink font-medium">forward-deployed</strong>{" "}
+            way for <strong className="text-ink font-medium">9+ years</strong>{" "}
+            with teams in{" "}
             <strong className="text-ink font-medium">
-              European energy-market analytics product
+              Norway, Switzerland and the US
             </strong>
             .
           </p>
 
           <p className="text-[0.93rem] text-ink2 leading-[1.8] mb-4">
-            My degree in{" "}
-            <strong className="text-ink font-medium">statistics</strong> trained
-            me to think in evidence, not assumptions — I profile before I
-            optimise, A/B test before I ship, and ground architecture decisions
-            in real performance data. It shows up in the work too:{" "}
+            My current focus is{" "}
             <strong className="text-ink font-medium">
-              30+ market-pricing visualisations
-            </strong>{" "}
-            where the numbers have to be right before they can be readable.
-          </p>
-
-          <p className="text-[0.93rem] text-ink2 leading-[1.8] mb-4">
-            I build the whole path:{" "}
-            <strong className="text-ink font-medium">
-              Node.js and Express services
+              agentic AI development
             </strong>
-            ,{" "}
+            : tool-using agents, LLM workflows, and bringing AI into real
+            products and engineering workflows. I build full-stack with{" "}
+            <strong className="text-ink font-medium">
+              TypeScript, React/Next.js, Svelte, Node.js, Express and GraphQL
+            </strong>
+            , use{" "}
             <strong className="text-ink font-medium">
               PostgreSQL and Prisma
             </strong>{" "}
-            behind them, the{" "}
+            for data, and deploy with{" "}
             <strong className="text-ink font-medium">
-              Docker, CI/CD, and AWS
-            </strong>{" "}
-            pipelines that ship them, and{" "}
+              Docker, AWS and CI/CD
+            </strong>
+            .
+          </p>
+
+          <p className="text-[0.93rem] text-ink2 leading-[1.8] mb-4">
+            A{" "}
             <strong className="text-ink font-medium">
-              AI-powered features
+              statistics background (MSc, University of Dhaka)
             </strong>{" "}
-            on top. The interface is where I go deepest — but I don&apos;t hand
-            off at the API boundary.
+            shapes how I build with AI: measure before shipping, evaluate model
+            outputs against real data, and don&apos;t trust an agent until it
+            works on real inputs.
           </p>
 
           <p className="text-[0.93rem] text-ink2 leading-[1.8] mb-5">

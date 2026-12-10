@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { statCards } from "@/lib/data";
 import { TrackedLink } from "@/components/tracked-link";
+import { openChat } from "@/components/chat-widget";
+import { Sparkles } from "lucide-react";
 
 export function Hero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -68,38 +70,34 @@ export function Hero() {
 
         {/* Subtitle */}
         <p className="text-[1rem] text-ink2 leading-[1.8] max-w-[500px] mb-6">
-          9+ years turning{" "}
-          <strong className="text-ink font-medium">complex requirements</strong>{" "}
-          into{" "}
+          9+ years taking products from{" "}
           <strong className="text-ink font-medium">
-            products people actually use
+            client conversation to production
           </strong>{" "}
-          &mdash; for Norwegian government agencies, Swiss insurers, and US
-          startups. I work{" "}
-          <strong className="text-ink font-medium">across the stack</strong>,
-          from Node APIs and Postgres schemas up to the interface &mdash; with
-          the deepest years in{" "}
-          <strong className="text-ink font-medium">
-            React, TypeScript, and Next.js
-          </strong>
-          .
+          for Norwegian government agencies, Swiss insurers and US startups.
+          Now building{" "}
+          <strong className="text-ink font-medium">agentic AI systems</strong>{" "}
+          that hold up beyond the demo.
         </p>
 
-        {/* CTA buttons */}
-        <div className="flex gap-2.5">
-          <a
-            href="#contact"
+        {/* CTA buttons — three don't fit a 375px row, so "Get in touch" drops
+            to a text link below sm. */}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-3">
+          <button
+            type="button"
+            onClick={() => openChat("hero")}
             className={cn(
               "bg-accent text-white",
               "px-[22px] py-2.5 rounded-md",
               "text-[0.82rem] font-medium",
-              "no-underline inline-block",
+              "inline-flex items-center gap-2 cursor-pointer",
               "transition-all duration-200",
               "hover:bg-accent-dark hover:-translate-y-px",
             )}
           >
-            Get in touch
-          </a>
+            <Sparkles className="size-[0.95rem] shrink-0" />
+            Ask my AI agent about my work
+          </button>
           <TrackedLink
             href="/Salman_Rahman_Resume.pdf"
             download
@@ -115,6 +113,17 @@ export function Hero() {
           >
             Download CV &darr;
           </TrackedLink>
+          <a
+            href="#contact"
+            className={cn(
+              "text-[0.82rem] text-ink2 transition-all duration-200",
+              "underline underline-offset-4 decoration-bg3 hover:text-ink hover:decoration-ink",
+              "sm:no-underline sm:inline-block sm:border-[1.5px] sm:border-bg3",
+              "sm:px-[22px] sm:py-2.5 sm:rounded-md sm:hover:border-ink",
+            )}
+          >
+            Get in touch
+          </a>
         </div>
       </div>
 

@@ -31,15 +31,22 @@ const newsreader = Newsreader({
   subsets: ["latin"],
 });
 
+const TITLE =
+  "Salman Rahman — Senior Software Engineer | AI Agents & Forward Deployed Engineering";
+const DESCRIPTION =
+  "Senior Software Engineer with 9+ years taking products from client conversation to production for Norwegian government agencies, Swiss insurers and US startups. Building agentic AI systems and LLM-powered products. Based in Dhaka, working remotely.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Salman Rahman — Senior Software Engineer",
-  description:
-    "Senior Software Engineer with 9+ years shipping full-stack TypeScript for European and US clients — React and Next.js at the front, Node.js and PostgreSQL behind them. Based in Dhaka, working remotely with teams across Europe and the US.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "Senior Software Engineer",
+    "AI Engineer",
+    "Agentic AI",
+    "AI Agents",
+    "Forward Deployed Engineer",
     "Full Stack Engineer",
-    "React Developer",
     "TypeScript",
     "Next.js",
     "Node.js Developer",
@@ -48,9 +55,8 @@ export const metadata: Metadata = {
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
   openGraph: {
-    title: "Salman Rahman — Senior Software Engineer",
-    description:
-      "9+ years shipping full-stack TypeScript for Norwegian, Swiss & US teams. React, Next.js, Node.js, PostgreSQL.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
@@ -61,15 +67,14 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Salman Rahman — Senior Software Engineer",
+        alt: TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salman Rahman — Senior Software Engineer",
-    description:
-      "9+ years shipping full-stack TypeScript for Norwegian, Swiss & US teams.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   robots: {
     index: true,

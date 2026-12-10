@@ -4,6 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { experiences } from "@/lib/data";
 
+const withStrongClass = (html: string) =>
+  html.replace(/<strong>/g, '<strong class="text-ink font-medium">');
+
+function BulletList({ bullets }: { bullets: string[] }) {
+  return (
+    <ul className="list-none flex flex-col gap-2.5 mb-4">
+      {bullets.map((bullet, i) => (
+        <li
+          key={i}
+          className="text-[0.875rem] text-ink2 flex gap-2.5 items-start leading-[1.65]"
+        >
+          <span className="text-accent shrink-0 mt-px text-[0.75rem]">→</span>
+          <span dangerouslySetInnerHTML={{ __html: withStrongClass(bullet) }} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Experience() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -83,43 +102,52 @@ export function Experience() {
               <h3 className="font-serif text-[1.5rem] font-semibold tracking-[-0.01em] mb-2">
                 {exp.role}
               </h3>
+              {(exp.rolePeriod || exp.previousRoles) && (
+                <ul className="list-none flex flex-col gap-0.5 mb-3 -mt-1">
+                  {exp.rolePeriod && (
+                    <li className="font-mono text-[0.65rem] text-ink3 tracking-[0.04em]">
+                      {exp.rolePeriod}
+                    </li>
+                  )}
+                  {exp.previousRoles?.map((r) => (
+                    <li
+                      key={r.title}
+                      className="font-mono text-[0.65rem] text-ink3 tracking-[0.04em]"
+                    >
+                      Previously {r.title} &middot; {r.period}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="text-[0.9rem] text-ink2 mb-4 leading-[1.75]">
                 {exp.summary}
               </p>
 
-              {/* Bullets */}
-              <ul className="list-none flex flex-col gap-2.5 mb-4">
-                {exp.bullets.map((bullet, i) => (
-                  <li
-                    key={i}
-                    className="text-[0.875rem] text-ink2 flex gap-2.5 items-start leading-[1.65]"
-                  >
-                    <span className="text-accent shrink-0 mt-px text-[0.75rem]">
-                      →
-                    </span>
-                    <span
-                      dangerouslySetInnerHTML={{
-                        __html: bullet.replace(
-                          /<strong>/g,
-                          '<strong class="text-ink font-medium">'
-                        ),
-                      }}
-                    />
-                  </li>
-                ))}
-              </ul>
+              {exp.bullets.length > 0 && <BulletList bullets={exp.bullets} />}
+
+              {exp.sections?.map((section) => (
+                <div key={section.heading}>
+                  <div className="text-[0.68rem] font-semibold tracking-[0.1em] uppercase text-ink3 mb-2.5 mt-5 flex items-center gap-2">
+                    {section.heading}
+                    <span className="flex-1 h-px bg-bg3" />
+                  </div>
+                  <BulletList bullets={section.bullets} />
+                </div>
+              ))}
 
               {/* Tags */}
-              <div className="flex flex-wrap gap-[5px]">
-                {exp.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[0.68rem] bg-bg2 text-ink2 border border-bg3 px-2.5 py-1 rounded-[4px]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {exp.tags.length > 0 && (
+                <div className="flex flex-wrap gap-[5px]">
+                  {exp.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[0.68rem] bg-bg2 text-ink2 border border-bg3 px-2.5 py-1 rounded-[4px]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}

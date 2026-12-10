@@ -1,47 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
-import { Sparkles, Loader2 } from "lucide-react";
-import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Loader2 } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const CHAT_APP_URL = "https://ai-powered-app-client.vercel.app/";
 
+/** Dispatch on window to open the chat from anywhere — the widget is mounted
+ *  once in the root layout, so other components cannot reach its state. */
+export const OPEN_CHAT_EVENT = "chat:open";
+
+export function openChat(location: string) {
+  window.dispatchEvent(
+    new CustomEvent(OPEN_CHAT_EVENT, { detail: { location } }),
+  );
+}
+
 export function ChatWidget() {
   const [loaded, setLoaded] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpen = (e: Event) => {
+      const { location } = (e as CustomEvent<{ location: string }>).detail;
+      track("chat_open", { location });
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, handleOpen);
+  }, []);
 
   return (
-    <Sheet
-      onOpenChange={(open) => {
-        if (open) track("chat_open");
-      }}
-    >
-      {/* Floating CTA bubble */}
-      <SheetTrigger
-        className={cn(
-          "fixed bottom-5 right-5 z-40",
-          "inline-flex items-center gap-2",
-          "bg-accent text-white",
-          "rounded-full shadow-lg shadow-accent/25",
-          "px-4 py-3 sm:px-5",
-          "text-[0.85rem] font-medium",
-          "cursor-pointer",
-          "transition-all duration-200",
-          "hover:bg-accent-dark hover:-translate-y-px hover:shadow-xl",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        )}
-        aria-label="Chat with my AI"
-      >
-        <Sparkles className="size-[1.05rem] shrink-0" />
-        <span className="hidden sm:inline">Chat with my AI</span>
-      </SheetTrigger>
-
+    // No trigger of its own: the panel opens only through openChat(), from the
+    // hero's "Ask my AI agent" button.
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         side="right"
         className={cn(
@@ -49,7 +43,7 @@ export function ChatWidget() {
         )}
       >
         {/* Accessible title (visually hidden) */}
-        <SheetTitle className="sr-only">Chat with my AI</SheetTitle>
+        <SheetTitle className="sr-only">Ask my AI agent</SheetTitle>
 
         {/* Embedded chat app */}
         <div className="relative flex-1 overflow-hidden">

@@ -10,6 +10,9 @@ export const SITE_URL = "https://www.salmanrahman.com";
 
 export const SITE_NAME = "Salman Rahman";
 
+/** Flip once /projects exists — until then the nav item would be a 404. */
+export const SHOW_PROJECTS = false;
+
 export const AUTHOR = {
   name: "Salman Rahman",
   role: "Senior Software Engineer",
